@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "botphone",
+  "version": "1.0.0",
+  "description": "A real phone number for your AI agent, from botphone.tel. BotPhone's voice agent answers and places calls, then your agent reads who called and what they said.",
+  "author": {
+    "name": "BotPhone",
+    "email": "info@botphone.tel",
+    "url": "https://www.botphone.tel"
+  },
+  "homepage": "https://www.botphone.tel/mcp",
+  "repository": "https://github.com/Griffden/botphone-agent-plugin",
+  "license": "MIT",
+  "keywords": ["phone", "calls", "receptionist", "voice", "mcp", "botphone"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "botphone": { "trust": "untrusted" }
+      }
+    }
+  }
+}
