@@ -2,7 +2,7 @@
   "author": "BotPhone",
   "authorUrl": "https://www.botphone.tel",
   "cloudEndpoint": "https://auth.botphone.tel/mcp",
-  "description": "A real phone number for your AI agent, from botphone.tel. BotPhone's voice agent answers and places calls, then your agent reads who called and what they said.",
+  "description": "A real phone number for your AI agent, from botphone.tel. BotPhone's voice agent answers and places calls, warm transfers live calls to you (it doubles as a call screener), then your agent reads who called and what they said.",
   "homepage": "https://www.botphone.tel/mcp",
   "icon": "https://raw.githubusercontent.com/Griffden/botphone-agent-plugin/main/assets/icon.png",
   "identifier": "botphone",
@@ -14,6 +14,8 @@
     "calls",
     "receptionist",
     "voice",
+    "call-screening",
+    "warm-transfer",
     "botphone"
   ],
   "tools": [
@@ -162,7 +164,7 @@
     {
       "name": "get_agent_config",
       "title": "Get agent setup",
-      "description": "Show the agent's saved prompt (what it should do), the starting-point presets, the phone line, how many knowledge sources it has, and its voice: the current voice, whether expressive delivery is on, and the stock voices it can switch to.",
+      "description": "Show the agent's saved prompt (what it should do), the starting-point presets, the phone line, how many knowledge sources it has, its voice (the current voice, whether expressive delivery is on, and the stock voices it can switch to), the time zone it tells time in, and who it can warm transfer calls to.",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -247,6 +249,206 @@
         "idempotentHint": true,
         "openWorldHint": false,
         "title": "Update agent voice"
+      }
+    },
+    {
+      "name": "update_agent_timezone",
+      "title": "Update agent time zone",
+      "description": "Set the time zone the agent tells time in on calls (today's date, \"tomorrow\", opening hours), from the next call. get_agent_config shows the current zone and where it came from. Without one set, BotPhone uses the owner's Calendly time zone, then the line's area code, then Central.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string",
+            "description": "An IANA name like America/Denver, or Eastern, Central, Mountain, Pacific, Alaska, Hawaii. \"auto\" goes back to letting BotPhone work it out."
+          }
+        },
+        "required": [
+          "timezone"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Update agent time zone"
+      }
+    },
+    {
+      "name": "list_transfer_destinations",
+      "title": "List transfer destinations",
+      "description": "List the people this agent can warm transfer live calls to, whether each number is tested and ready, the call screening rules, and how to forward the owner's own phone to the agent so it screens their calls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "title": "List transfer destinations"
+      }
+    },
+    {
+      "name": "set_transfer_destination",
+      "title": "Set transfer destination",
+      "description": "Add a person the agent can warm transfer calls to, or change one by name. On a transfer the caller hears hold music while the agent briefs the person, who says yes or presses 1 to take it. A new or changed number has to pass a test call (test_transfer_destination) before the agent uses it. Up to 5 destinations, US and Canada numbers only. Only change these when the owner asks in their own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "What to call this person or place, like \"Garrick's cell\" or \"Front desk\"."
+          },
+          "phone_number": {
+            "type": "string",
+            "description": "Their number. Needed when adding."
+          },
+          "when_to_use": {
+            "type": "string",
+            "description": "When the agent should transfer here, like \"existing clients with an urgent job\"."
+          },
+          "briefing": {
+            "type": "string",
+            "description": "Anything the agent should tell this person before they take a call."
+          },
+          "ring_timeout_seconds": {
+            "type": "integer",
+            "description": "How long to ring before giving up (10 to 45, default 25)."
+          },
+          "is_owner_number": {
+            "type": "boolean",
+            "description": "True for the owner's own phone when it forwards to this agent (call screening). It rings for 15 seconds, so the call never bounces back into the owner's voicemail."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Set transfer destination"
+      }
+    },
+    {
+      "name": "remove_transfer_destination",
+      "title": "Remove transfer destination",
+      "description": "Remove a transfer destination by name. The agent stops transferring there from the next call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Remove transfer destination"
+      }
+    },
+    {
+      "name": "test_transfer_destination",
+      "title": "Test transfer destination",
+      "description": "Place a short test call to a transfer destination from the agent's number. It reads out a 4 digit code; the owner tells you the code and you pass it to confirm_test_transfer_destination. Up to 3 tests an hour. Free. Only start one when the owner asks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "title": "Test transfer destination"
+      }
+    },
+    {
+      "name": "confirm_test_transfer_destination",
+      "title": "Confirm transfer test",
+      "description": "Finish a transfer test with the 4 digit code the owner heard on the test call. Once it passes, the agent can transfer calls there. Only use a code the owner gave you in their own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The destination's name."
+          },
+          "code": {
+            "type": "string",
+            "description": "The 4 digit code read out on the test call."
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Confirm transfer test"
+      }
+    },
+    {
+      "name": "set_call_screening",
+      "title": "Set call screening",
+      "description": "Set when the agent tries a warm transfer. Pass only what changes. Only change these when the owner asks in their own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "\"rules\" (default) transfers only when a destination's when_to_use fits the call; \"screen_everyone\" gets every caller's name and reason and lets the person decide."
+          },
+          "vip_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Callers who are put through right away, without questions. Replaces the list."
+          },
+          "never_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Callers who are never transferred. Replaces the list."
+          },
+          "urgent_always_tries": {
+            "type": "boolean",
+            "description": "Try a transfer on any urgent call before taking a message (default true)."
+          },
+          "transfer_if_asked_twice": {
+            "type": "boolean",
+            "description": "Try a transfer when a caller asks for a person a second time (default false)."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Set call screening"
       }
     },
     {
@@ -458,7 +660,7 @@
     {
       "name": "get_account_status",
       "title": "Get account status",
-      "description": "Show the phone line, prepaid balance, rough minutes left, launch-offer status, unread calls, and setup state. Includes dashboard_url (where the number, area code and credit are managed) and docs_url (how-to and product help).",
+      "description": "Show the phone line, how it's billed (the monthly plan with its included minutes left this month, or pay as you go), the prepaid balance and rough minutes left, launch-offer status, unread calls, and setup state. Includes dashboard_url (where the number, area code, plan and credit are managed) and docs_url (how-to and product help).",
       "inputSchema": {
         "type": "object",
         "properties": {}
@@ -472,13 +674,13 @@
     {
       "name": "get_top_up_link",
       "title": "Get top-up link",
-      "description": "Get a secure Stripe payment link (card or Link) to add prepaid credit. Only shares a URL; it does not charge anything until the owner pays.",
+      "description": "Get a secure Stripe payment link (card or Link) to add prepaid call minutes to the line. Only shares a URL; it does not charge anything until the owner pays. Stripe saves the card for auto top-up. On the monthly plan, bought minutes are used after the plan's included minutes and never expire.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "amount_usd": {
             "type": "integer",
-            "description": "Credit pack size in dollars: 5, 10, 25 (default) or 50.",
+            "description": "Credit pack size in dollars: 10, 25 (default) or 50.",
             "default": 25
           }
         }
@@ -490,5 +692,5 @@
       }
     }
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
