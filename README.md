@@ -1,6 +1,6 @@
 # BotPhone for AI agents
 
-Give your AI agent a real business phone number. [BotPhone](https://www.botphone.tel) (botphone.tel) answers your line and places calls for you with its own voice agent, then your agent reads who called, what they said and what happened. It can also warm transfer a live call to you or your team, which doubles as a call screener.
+Give your AI agent a real business phone number. [BotPhone](https://www.botphone.tel) (botphone.tel) answers your line and places calls for you with its own voice agent, then your agent reads who called, what they said and what happened. It can also warm transfer a live call to you or your team, which doubles as a call screener, and text a caller a link you saved, like your booking page.
 
 This package connects your agent to BotPhone's remote MCP server and adds one skill that teaches it how to use it. It works with Hermes Agent, OpenClaw, Claude, Codex and any client that supports remote MCP servers with OAuth.
 
@@ -17,7 +17,7 @@ The first time your agent uses BotPhone, a BotPhone sign-in opens (OAuth 2.0 wit
 
 | Part | What it does |
 | --- | --- |
-| MCP server `botphone` | Remote server at `https://auth.botphone.tel/mcp` (streamable HTTP). Tools to list calls and read transcripts, place calls, change what the phone agent says, teach it about your business, set up warm transfers and call screening, and get a top-up link. Full list: [auth.botphone.tel/docs](https://auth.botphone.tel/docs). |
+| MCP server `botphone` | Remote server at `https://auth.botphone.tel/mcp` (streamable HTTP). Tools to list calls and read transcripts, place calls, change what the phone agent says, teach it about your business, set up warm transfers and call screening, save links the phone agent can text callers, and get a top-up link. Full list: [auth.botphone.tel/docs](https://auth.botphone.tel/docs). |
 | Skill `botphone` | How to connect, which tools to start with, and when to ask you before acting. |
 
 ## Connect
@@ -38,6 +38,7 @@ More agents: [botphone.tel/mcp](https://www.botphone.tel/mcp).
 - "Tell the phone agent we're closed Monday for the holiday."
 - "Add our FAQ page so the phone agent can answer pricing questions."
 - "Transfer urgent calls from existing clients to my cell."
+- "Save our booking page so the phone agent can text it to callers who want to book."
 - "Screen my calls: put my business partner straight through and never transfer the car warranty people."
 
 ## What this package sends and stores
@@ -47,8 +48,8 @@ This package has no code that runs on your machine. It only points your agent at
 - **Where data goes:** only to `https://auth.botphone.tel/mcp`, run by BotPhone. BotPhone's voice agent handles the live phone calls.
 - **What is sent:** the phone numbers and call goals you give your agent, changes to the phone agent's instructions, and business info you ask it to add.
 - **What BotPhone stores:** your phone number, call records, transcripts and summaries, your phone agent's setup and the business info you add, under your BotPhone account. See the [privacy policy](https://www.botphone.tel/privacy-policy).
-- **Calls cost money and reach real people.** Placing a call uses your prepaid BotPhone minutes and rings the number you give. A warm transfer rings the people you add, and each new transfer number gets a short free test call. Transferred time counts as call time on the same call. In Hermes the server is marked untrusted, so Hermes asks before any tool that isn't read-only (placing calls, changing the phone agent or its transfer list, test calls, adding or removing business info) and won't run them when nobody is there to answer.
-- **Pricing:** $9/month includes a number and 60 minutes a month (extra minutes $0.20), or pay as you go at $0.20/minute plus $2/month for the number. No setup fee. Details: [botphone.tel/mcp](https://www.botphone.tel/mcp).
+- **Calls cost money and reach real people.** Placing a call uses your prepaid BotPhone minutes and rings the number you give. A warm transfer rings the people you add, and each new transfer number gets a short free test call. Transferred time counts as call time on the same call. A link text goes only to a caller who asked for it and costs 5 cents from your balance. In Hermes the server is marked untrusted, so Hermes asks before any tool that isn't read-only (placing calls, changing the phone agent, its transfer list or its text links, test calls, adding or removing business info) and won't run them when nobody is there to answer.
+- **Pricing:** $9/month includes a number and 60 minutes a month (extra minutes $0.20), or pay as you go at $0.20/minute plus $2/month for the number. Link texts are 5 cents each. No setup fee. Details: [botphone.tel/mcp](https://www.botphone.tel/mcp).
 
 The tool list is served by the remote server, so it can change without a new version of this package.
 

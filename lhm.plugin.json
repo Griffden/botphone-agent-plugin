@@ -2,7 +2,7 @@
   "author": "BotPhone",
   "authorUrl": "https://www.botphone.tel",
   "cloudEndpoint": "https://auth.botphone.tel/mcp",
-  "description": "A real phone number for your AI agent, from botphone.tel. BotPhone's voice agent answers and places calls, warm transfers live calls to you (it doubles as a call screener), then your agent reads who called and what they said.",
+  "description": "A real phone number for your AI agent, from botphone.tel. BotPhone's voice agent answers and places calls, warm transfers live calls to you (it doubles as a call screener), texts callers a saved link like your booking page, then your agent reads who called and what they said.",
   "homepage": "https://www.botphone.tel/mcp",
   "icon": "https://raw.githubusercontent.com/Griffden/botphone-agent-plugin/main/assets/icon.png",
   "identifier": "botphone",
@@ -16,6 +16,7 @@
     "voice",
     "call-screening",
     "warm-transfer",
+    "link-texting",
     "botphone"
   ],
   "tools": [
@@ -452,6 +453,95 @@
       }
     },
     {
+      "name": "list_text_links",
+      "title": "List text links",
+      "description": "Show the links the agent can text callers during a call, whether link texting is on and ready, the exact text a caller gets (preview), the price per text, and how many texts went out this month.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "title": "List text links"
+      }
+    },
+    {
+      "name": "set_text_link",
+      "title": "Set text link",
+      "description": "Save a link the agent can text a caller during a call, or change one by name. On a call the agent texts it only when the caller asks for it or says yes, to the number they're calling from. Up to 5 links, https only, no link shorteners like bit.ly. Only change these when the owner asks in their own message, then read the preview in the result back to them: it's the exact text callers get.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "new_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Set text link"
+      }
+    },
+    {
+      "name": "remove_text_link",
+      "title": "Remove text link",
+      "description": "Remove a saved text link by name. The agent stops offering it from the next call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Remove text link"
+      }
+    },
+    {
+      "name": "set_link_texting",
+      "title": "Set link texting",
+      "description": "Turn link texting on or off for this agent. Saved links are kept either way. Only change this when the owner asks in their own message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "title": "Set link texting"
+      }
+    },
+    {
       "name": "get_prompt_history",
       "title": "Get prompt history",
       "description": "List recent versions of the saved prompt, newest first, with when, who changed it (which connected assistant, or the owner on the web dashboard) and why.",
@@ -692,5 +782,5 @@
       }
     }
   ],
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

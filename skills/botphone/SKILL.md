@@ -1,6 +1,6 @@
 ---
 name: botphone
-description: Give the user's AI agent a real business phone line with BotPhone (botphone.tel). Use when the user wants their agent to answer business calls, place phone calls for them, take messages, warm transfer live calls to a person, screen their calls, or report who called. Covers connecting BotPhone's remote MCP server and using its tools.
+description: Give the user's AI agent a real business phone line with BotPhone (botphone.tel). Use when the user wants their agent to answer business calls, place phone calls for them, take messages, warm transfer live calls to a person, screen their calls, text callers a saved link, or report who called. Covers connecting BotPhone's remote MCP server and using its tools.
 ---
 
 # BotPhone: a phone line for your agent
@@ -8,7 +8,8 @@ description: Give the user's AI agent a real business phone line with BotPhone (
 BotPhone gives an AI agent a real business phone number. BotPhone's own voice
 agent holds the live call (inbound or outbound) so you never have to answer in
 real time. You set it up, send it on calls, and read the outcome afterwards. It
-can also warm transfer a live call to a person, which doubles as a call screener.
+can also warm transfer a live call to a person, which doubles as a call screener,
+and text a caller a link the user saved, like a booking page.
 
 - Website: https://www.botphone.tel/mcp
 - MCP server: `https://auth.botphone.tel/mcp` (streamable HTTP)
@@ -62,6 +63,14 @@ Start with `get_account_status` (line, balance, unread calls, links) and
   adds it with `is_owner_number`. See everything with
   `list_transfer_destinations`. Only change these, or start a test call, when
   the user asks.
+- **Text links:** `set_text_link` saves a named https link (up to 5, like a
+  booking page or menu). On an inbound call the phone agent texts one to the
+  caller, only when they ask for it or say yes, from BotPhone's shared texting
+  number. 5 cents a text from the balance, paid accounts only. `list_text_links`
+  shows the links and a preview of the exact text; read it back to the user.
+  `remove_text_link` deletes one, `set_link_texting` turns it on or off. Only
+  change these when the user asks. There's no other texting: the number can't
+  send other texts or receive texts.
 - **Time zone:** the agent knows today's date and time on every call.
   `update_agent_timezone` changes the zone it uses.
 - **Teach it about the business:** `add_knowledge_text`, or
@@ -74,4 +83,5 @@ Start with `get_account_status` (line, balance, unread calls, links) and
 
 $9/month includes a number and 60 minutes a month (extra minutes $0.20), or pay
 as you go at $0.20/minute plus $2/month for the number. No setup fee. Calls run
-up to 30 minutes; transferred time counts as call time on the same call.
+up to 30 minutes; transferred time counts as call time on the same call. Link
+texts are 5 cents each.
