@@ -34,7 +34,7 @@ after. Only the user can complete the sign-in.
 | Codex | `codex mcp add botphone --url https://auth.botphone.tel/mcp`, then `codex mcp login botphone` |
 | Grok Bot | Ask Grok Bot in chat to add a "custom server" MCP connector with the URL (the words "custom server" stop it installing a catalog plugin), confirm, tap Add. Or Settings > Connectors > Add custom connector |
 | OpenClaw | Under `mcp.servers` in `~/.openclaw/openclaw.json`: `"botphone": {"url": "https://auth.botphone.tel/mcp", "transport": "streamable-http", "auth": "oauth"}`, then `openclaw mcp login botphone` and open the link it prints |
-| Hermes Agent | Under `mcp_servers` in `~/.hermes/config.yaml`: `botphone: {url: "https://auth.botphone.tel/mcp", auth: oauth}`, then `hermes mcp login botphone` |
+| Hermes Agent | Under `mcp_servers` in `~/.hermes/config.yaml`: `botphone: {url: "https://auth.botphone.tel/mcp", auth: oauth, trust: untrusted}`, then `hermes mcp login botphone` |
 | Muse | Uses an API key, not OAuth: the user taps Muse in the dashboard, sends Muse the setup message, then copies the key last and pastes it in Muse's secure box. Steps: https://www.botphone.tel/products/muse-receptionist |
 
 ## Use

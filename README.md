@@ -24,7 +24,7 @@ The first time your agent uses BotPhone, a BotPhone sign-in opens (OAuth 2.0 wit
 
 | Agent | How |
 | --- | --- |
-| Hermes Agent | Under `mcp_servers` in `~/.hermes/config.yaml`: `botphone: {url: "https://auth.botphone.tel/mcp", auth: oauth}`, then `hermes mcp login botphone` |
+| Hermes Agent | Under `mcp_servers` in `~/.hermes/config.yaml`: `botphone: {url: "https://auth.botphone.tel/mcp", auth: oauth, trust: untrusted}`, then `hermes mcp login botphone` |
 | OpenClaw | Under `mcp.servers` in `~/.openclaw/openclaw.json`: `"botphone": {"url": "https://auth.botphone.tel/mcp", "transport": "streamable-http", "auth": "oauth"}`, then `openclaw mcp login botphone` |
 | Claude Code | `claude mcp add --transport http botphone https://auth.botphone.tel/mcp`, then `/mcp` to sign in |
 | Codex | `codex mcp add botphone --url https://auth.botphone.tel/mcp`, then `codex mcp login botphone` |
